@@ -136,18 +136,51 @@ class rbtree
         // 5. Keep the root black.
         root->isRed = false;
     }
+    void level_order_traversal(int nodeCount) const
+    {
+        if (root == nullptr)
+            return;
+
+        Node** queue = new Node*[nodeCount];
+        int front = 0;
+        int rear = 0;
+        queue[rear++] = root;
+
+        while (front < rear)
+        {
+            Node* current = queue[front++];
+            if (front > 1)
+                cout << ' ';
+            if(current->isRed)
+                cout << current->data * -1;
+            else
+            cout << current->data;
+
+            if (current->left != nullptr)
+                queue[rear++] = current->left;
+            if (current->right != nullptr)
+                queue[rear++] = current->right;
+        }
+
+        cout << '\n';
+        delete[] queue;
+    }
+
 };
 
 int main()
 {
     int n;
-    cin>>n;
+    if (!(cin >> n) || n < 0)
+        return 0;
     rbtree tree;
     for (int i = 0; i < n; ++i)
     {
         int data;
-        cin >> data;
+        if (!(cin >> data))
+            return 0;
         tree.insert(data);
     }
+    tree.level_order_traversal(n);
     return 0;
 }
